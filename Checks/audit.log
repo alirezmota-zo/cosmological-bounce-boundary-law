@@ -1,0 +1,4 @@
+sources 88 source digests, 88 targets, 753 declarations
+unified 89 source digests, 1 targets, 758 declarations
+Axioms used by public theorems: Classical.choice, Quot.sound, propext
+PASS | 89 project modules | 758 public theorem declarations | all transcript digests match

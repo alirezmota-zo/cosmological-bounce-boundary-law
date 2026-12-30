@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareFontFamily{OML}{lmm}{\skewchar\font127}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}
+\usepackage[hypertexnames=false,hidelinks,pdfauthor={Ali Reza Motavalli},
+pdftitle={A boundary law for inflation at a regular cosmological bounce},
+pdfsubject={PC-6472. Selection and matching in closed Einstein--scalar cosmology}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\referenceitem}[1]{\par\addvspace{3pt}\noindent
+\hangindent=2em\hangafter=1\hypertarget{ref#1}{}\makebox[2em][l]{[#1]}}
+\newcommand{\citep}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\grad}{\nabla}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{A boundary law for inflation\\at a regular cosmological bounce}
+\author{Ali Reza Motavalli\thanks{Independent researcher. Email \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}\\[14pt]\small\itshape For Zohre\\[8pt]}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A bound on the past length of an inflationary region leaves open the choice of data at its boundary. We study closed Friedmann universes with a scalar field taking values in a compact connected Riemannian manifold. At a marked regular minimum of the scale factor we ask that local changes of the potential during a passage leave the relative probability density stationary to first order.
+
+This postulate selects normalised canonical volume among absolutely continuous probabilities. In field dimension $m$ the field density is proportional to $V^{-m}$, and the conditional momentum is uniform in an explicit cotangent ball. Each mark gives a unique local solution crossing from contraction to expansion. For a cosine potential on a circle we also construct a set of positive probability with one minimum, geodesic completeness and a transition to deceleration in both outward directions after any prescribed finite number of e-folds.
+\end{abstract}
+
+\noindent\textbf{Use of AI.} The author selected the problem, critically questioned the arguments and directed the proof strategy. Anthropic Claude assisted with the source manuscript. OpenAI ChatGPT (including Astra) developed and checked the mathematics, carried out the computations, wrote the Lean formalisation and drafted this paper.
+
+\section*{Introduction}
+
+A past-directed geodesic can reach the edge of an expanding region in finite affine or proper time and still continue through a regular spacelike slice. What state does it encounter there? The length argument of Borde, Guth and Vilenkin \citep{1} gives a kinematic constraint. A probability law for the entering geometry and matter requires a further principle.
+
+We address PC-6472 for a specified class of such slices. Chen \citep{2} studies related matching problems for radiation and Casimir energy. Here the freedom lies in the scalar position and velocity. We compare the same incoming data evolved with potentials that differ only along a short part of the orbit. The essential step is to show that these changes move the outgoing data in enough independent directions to determine the density. We then ask which of the selected marks belong to complete spacetimes with an exit from inflation.
+\newpage
+
+\section{The boundary law}\label{sec:law}
+
+Consider the closed Friedmann--Lemaître--Robertson--Walker metric and a homogeneous field $\phi$ with values in a smooth compact connected Riemannian manifold $(M,g)$ without boundary. Let $m=\dim M\geq1$. The potential $V$ is smooth and strictly positive. For $m=1$ use an arclength circle of circumference $L$ and assume in addition that $V$ is non-constant. Represent the circle by $[0,L)$ for integration and use a real lift for evolution.
+
+Let $\gamma$ be the unit round metric on $S^3$, $W=\vol(S^3)=2\pi^2$, $\kappa=8\pi G>0$ and $\omega_m$ the volume of the Euclidean unit ball. Write
+\[
+ ds^2=-dt^2+a^2\gamma,\qquad H=\dot a/a,\quad v=\dot\phi,\quad
+ w=|v|_g^2,\quad \rho=V+w/2 .
+\]
+Our Einstein--scalar model in cosmic time is
+\begin{equation}\label{eq:ode}
+\begin{aligned}
+ H^2+a^{-2}&=\kappa\rho/3, &\dot H&=\kappa(V-w)/3-H^2,\\
+ D_t v&=-3Hv-\grad V, &\dot\rho&=-3Hw .
+\end{aligned}
+\end{equation}
+Here $D_t$ is covariant differentiation in the field space. Mark a regular minimum of $a$ at $t=0$ and denote evaluation there by a subscript $b$. Thus $H_b=0$ and $w_b<V(\phi_b)$. Distinct marked minima of a single history are distinct outcomes.
+
+Represent the matter datum by $P=a_b^3v_b^\flat$, where the metric lowers the index. Define $C_\kappa=(2/\kappa)^{3/2}$ and
+\begin{equation}\label{eq:ball}
+ R(\phi)=C_\kappa/V(\phi),\qquad
+ \B=\{(\phi,P)\in T^*M: |P|_{g^{-1}}<R(\phi)\}.
+\end{equation}
+Write $\mu$ for Liouville volume in canonical cotangent coordinates $(\phi,WP)$ restricted to $\B$. The postulate in Section~\ref{sec:comparison} tests the first variation of a density relative to this volume under a change of dynamics.
+
+\begin{theorem}[Selection and local matching]\label{th:selection}
+Exactly one probability on $\B$ absolutely continuous with respect to $\mu$ satisfies the stationarity condition~\eqref{eq:blind}. It is
+\begin{equation}\label{eq:law}
+ d\Prob=Z^{-1}d\mu,\qquad
+ Z=W^m\omega_m C_\kappa^m\int_M V^{-m}\dd\vol_g .
+\end{equation}
+Conditional on the field, the momentum is uniform in its admissible ball. Each mark determines unique data
+\begin{equation}\label{eq:recover}
+ a_b>0,\qquad \kappa a_b^2(V(\phi_b)+w_b/2)=3,\quad
+ a_b^3v_b^\flat=P,\qquad w_b<V(\phi_b).
+\end{equation}
+The entering three-metric, second fundamental form, field and future normal derivative are $(a_b^2\gamma,0,\phi_b,v_b)$. They give a unique solution near the mark, contracting before it and expanding afterwards.
+\end{theorem}
+
+The law is defined before any requirement on the duration of expansion. Section~\ref{sec:exit} treats the additional global question for one field.
+\newpage
+
+\section{Geometry and matching at the minimum}\label{sec:geometry}
+
+\paragraph{Reduction.}
+For spatial fields $X,Y$ independent of time the spacetime connection satisfies
+\[
+ \nabla_X\partial_t=\nabla_{\partial_t}X=HX,\qquad
+ \nabla_XY=\nabla^\gamma_XY+a^2H\gamma(X,Y)\partial_t,\qquad
+ \nabla_{\partial_t}\partial_t=0 .
+\]
+These formulae give zero torsion and preserve the metric. Contracting the curvature, with unit sectional curvature for $\gamma$, gives
+\[
+ G_{00}=3(H^2+a^{-2}),\qquad G_{0i}=0,\qquad
+ G_{ij}=-(2\dot H+3H^2+a^{-2})a^2\gamma_{ij}.
+\]
+The scalar pressure is $w/2-V$. Substitution of the energy and pressure gives the first row of~\eqref{eq:ode}. The homogeneous field equation uses the covariant wave operator $-D_t v-3Hv$. Pairing with $v$ gives the energy equation.
+
+\paragraph{Reconstruction.}
+At fixed field value the map from velocity to momentum preserves the radial direction after metric duality. For $r=|v_b|_g$ its magnitude and derivative are
+\[
+ \mathcal P(r)=r\left(\frac{3}{\kappa(V+r^2/2)}\right)^{3/2},\qquad
+ \mathcal P'(r)=\left(\frac{3}{\kappa(V+r^2/2)}\right)^{3/2}
+                 \frac{V-r^2}{V+r^2/2}.
+\]
+Thus $[0,\sqrt V)$ maps bijectively to $[0,R)$. In orthonormal components the vector map is smooth at zero with positive scalar derivative there. This proves smooth invertibility on the open ball. Equivalently $s=w_b/V(\phi_b)$ is the unique root in $[0,1)$ of
+\begin{equation}\label{eq:radial}
+ \frac{|P|_{g^{-1}}^2}{R^2}=\frac{27s}{(2+s)^3}.
+\end{equation}
+The derivative of the right side is $54(1-s)/(2+s)^4$. Recover $a_b$ from~\eqref{eq:recover} and set $v_b=a_b^{-3}P^\sharp$. This procedure includes $P=0$.
+
+\paragraph{Continuation.}
+Put $D=\kappa\rho-3H^2$. Equations~\eqref{eq:ode} imply $\dot D=-2HD$, so $D>0$ persists and $a=\sqrt{3/D}$ has $\dot a=aH$. The smooth reduced equations for $(\phi,v,H)$ therefore give a unique local constrained evolution. At the mark $\dot H_b=\kappa(V-w_b)/3>0$, giving both strict signs of $H$. The two sides use the same future normal. The vanishing of $H_b$ makes the second fundamental form zero. Replacing $P$ by $-P$ reverses the solution in time.
+
+\paragraph{The canonical momenta.}
+With lapse $n$ take the homogeneous Lagrangian
+\[
+ Wn\left[-\frac{3a}{\kappa}\left(\frac{\dot a}n\right)^2+\frac{3a}{\kappa}
+                +a^3\left(\frac{|\dot\phi|_g^2}{2n^2}-V\right)\right].
+\]
+Varying $n$ at one gives the constraint. The conjugate momenta at unit lapse are $-6Wa^2H/\kappa$ and $Wa^3v^\flat$. The gravitational term in the canonical form pulls back to zero on $H=0$, leaving $W\sum_i dP_i\wedge dq^i$ in field coordinates $q$.
+\newpage
+
+\section{Local frames and canonical volume}\label{sec:frames}
+
+Let $q$ denote field coordinates and let $B(q)$ send orthonormal components to coordinate vectors. Put $A=B^{-1}$ and define $J$ by $\ip{J\beta}{u}=\beta(Bu)$ for covectors $\beta$. Use $v$ also for the velocity components in the frame, so $\dot q=Bv$ and $w=|v|^2$. For one field use arclength, with $B=A=1$.
+
+\paragraph{The field equation.}
+For constant components $u,z$ set $[u,z]_B=A(DB[Bu]z-DB[Bz]u)$. The Koszul formula determines the connection coefficients $K$ by
+\[
+ 2\ip{K(u,z)}{r}=\ip{[u,z]_B}{r}-\ip{[z,r]_B}{u}+\ip{[r,u]_B}{z}.
+\]
+In particular $K(u,\cdot)$ is skew-adjoint. The coordinate Christoffel term
+$\Gamma(Bu,Bz)=BK(u,z)-DB[Bu]z$ is symmetric and metric-compatible. Thus the reduced vector field in $y=(q,v,H)$ is
+\begin{equation}\label{eq:drift}
+ X(y)=\big(Bv,\,-3Hv-K(v,v)-J\,dV,\,\kappa(V-|v|^2)/3-H^2\big).
+\end{equation}
+The arclength equation is $\dot v=-3Hv-V'$. In any dimension, under $q'=T(q)$ and $v'=O(q)v$ we have $DT\,B=B'O$ with $O$ orthogonal. The connection transforms by
+\[
+ K'(Ou,Oz)+DO[Bu]z=OK(u,z).
+\]
+Indeed, differentiating $DT\,B=B'O$ and using the bracket identity and symmetry of $D^2T$ makes the difference of the two sides symmetric in $u,z$. Pairing with $Or$ and differentiating $O^\top O=I$ gives skewness in $z,r$. Cycling the three arguments forces the difference to vanish. This accounts for the derivative of $O$ in $\dot v'$ and proves compatibility of the local solutions by uniqueness.
+
+\paragraph{Constructing the charts.}
+Apply Gram--Schmidt to the coordinate directions using the smooth metric. All squared lengths used as divisors are positive. On a smaller coordinate ball one can extend the smooth coefficients to the entire coordinate space using a cut-off. For the positive potential extend its logarithm and exponentiate. The metric identities are needed only within the ball.
+
+\paragraph{The volume factor.}
+Let $p$ denote orthonormal components of $P$. The map to canonical variables $(q,p)\mapsto(q,WA^\top p)$ has block triangular derivative of absolute determinant $W^m j(q)$, where $j=|\det A|=\sqrt{\det(A^\top A)}$. Thus the canonical section measure of Gibbons, Hawking and Stewart \citep{3} takes the form
+\begin{equation}\label{eq:volume}
+ d\mu=W^m j(q)\dd q\dd p .
+\end{equation}
+On overlaps $j(q)=|\det DT(q)|j'(Tq)$. The base measures consequently agree. Partitioning a finite subcover in order gives the Riemannian measure and a measurable reference frame for recording $p$. Orthogonal changes preserve fibre volume even when this frame is discontinuous. No orientation of the field space is needed.
+\newpage
+
+\section{The selection postulate}\label{sec:comparison}
+
+A mark $z=(q,p)$ has a reduced state $b(z)=(q,v_b,0)$ given by~\eqref{eq:recover}. A comparison follows the state for a time $T>0$ with potential $V+\varepsilon\delta$, then reads the endpoint using the original potential. The coupling $\kappa$ is fixed. Only the reference model carries a probability.
+
+\paragraph{Allowed changes.}
+Choose a smooth $\delta$ compactly supported inside a field chart. For the circle use $(0,L)$ and repeat $\delta$ periodically. In higher dimension extend by zero on $M$. This is smooth since the support is compactly contained in the chart domain. Compactness and positivity of $V$ keep the altered potential positive for small $|\varepsilon|$.
+
+Consider an open set $\mathcal U$ of marks for which the following comparison exists for all sufficiently small $|\varepsilon|$. The changed trajectory $y_\varepsilon(t,z)$ starts at $b(z)$, stays in the chart for $0\leq t\leq T$, and has both field endpoints outside $\supp\delta$. A fixed smooth reading $\Pi$ must satisfy at each visited state $y=(q,v,H)$
+\[
+ D\Pi(y)X(y)=0,\qquad
+ \Pi(q,v,0)=\left(q,\left[\frac{3}{\kappa(V(q)+|v|^2/2)}\right]^{3/2}v\right).
+\]
+We also require $\Pi(y)$ to be an admissible mark in the chart joined to $y$ by an actual segment of the original flow. The reference segment stays in the chart for $m\geq2$. On the circle it may use the real lift. Use a single branch of the reading and require
+\[
+ S_\varepsilon(z)=\Pi(y_\varepsilon(T,z)),\qquad S_0(z)=z
+\]
+with $S$ jointly smooth. Smooth extensions after restriction to smaller neighbourhoods suffice throughout. The changed denominator $D_\varepsilon=\kappa(V+\varepsilon\delta+w/2)-3H^2$ obeys the same transport equation as $D$. It is positive and agrees with the reference denominator at each unchanged endpoint. Thus the scale also agrees where the two theories are joined.
+
+\paragraph{Stationarity.}
+For $d\nu=f\,d\mu$ require, for every allowed comparison,
+\begin{equation}\label{eq:blind}
+ \left.\frac{d}{d\varepsilon}\right|_0
+ \int_C f(z)(\psi j)(S_\varepsilon(z))\,|\det D_z S_\varepsilon(z)|\dd z=0 .
+\end{equation}
+Here $dz=dq\,dp$, $j$ is read at the field position, $\psi\in C_c^\infty(\mathcal U)$ is extended by zero and $C\subset\mathcal U$ is any compact set containing its support. The Jacobian pulls back the test volume, including the weight at the image. The constant $W^m$ cancels. In arclength $j=1$. Since $D_z S_0=I$, the determinant is positive uniformly on $C$ for small parameters.
+
+To see what is being tested, suppose for a moment that $f$ is smooth and put $X_\delta=\partial_\varepsilon S_\varepsilon|_0$. Differentiation and integration by parts give $\int (\psi j)\,df(X_\delta)\dd z=0$. Thus the relative density has no first-order change along the displacement induced by varying the potential between unchanged endpoints. This expresses the assumption that the rule assigning weight at the boundary is insensitive to that intervention.
+
+For a general density take any non-negative measurable representative. Altering it on a null set has no effect because $f$ is evaluated at the starting mark and $j>0$. Equation~\eqref{eq:blind} is our sole selection postulate. The length bound in Section~\ref{sec:bgv} cannot imply it.
+\newpage
+
+\section{The response to a change of potential}\label{sec:span}
+
+\paragraph{A common reference passage.}
+Write $\Phi_t$ for the flow of~\eqref{eq:drift}. At a regular mark the differential of $(q,v,t)\mapsto\Phi_t(q,v,0)$ is invertible because the time column has last component $\dot H_b>0$. Invert, retain the first two coordinates and convert velocity to momentum. This constructs a reading $\Pi$ with $\Pi\circ b=\mathrm{id}$ and $D\Pi\,X=0$ throughout a neighbourhood of the mark.
+
+Choose a short time $T$ before specifying $\delta$. To justify this order of choice, work on continuous paths on $[-2,2]$. For a smooth vector field $Y$ put
+$\mathcal I_Y(x)(s)=\int_0^s Y(x(r))\dd r$. The map is smooth. The derivatives of the composition operator act pointwise, with uniform Taylor estimates on a compact neighbourhood of the path image, and integration is bounded linear. The implicit equation
+\[
+ x=u+\tau\mathcal I_X(x)
+\]
+has residual derivative in $x$ equal to the identity at $\tau=0$. It defines $x=\mathcal R_\tau(u)$ smoothly near the constant path at the mark. For constant $u$, evaluation at $s=1$ gives $\Phi_\tau(u)$. Fix $T>0$ small enough that the reference paths stay within the reading neighbourhood.
+
+For a given test the altered vector field is $X+\varepsilon Y_\delta$ with
+\[
+ Y_\delta=(0,-J\,d\delta,\kappa\delta/3).
+\]
+With $b(z)$ viewed as a constant path, solve $u=b(z)+\varepsilon T\mathcal I_{Y_\delta}(\mathcal R_T(u))$. The residual derivative in $u$ is the identity at $\varepsilon=0$. Thus $\mathcal R_T(u)$ gives the changed path in time $t=Ts$, smoothly in $(\varepsilon,z)$. The permissible neighbourhoods may depend on $\delta$. If the reference endpoints avoid its support, the changed endpoints still do so after shrinking those neighbourhoods.
+
+By the chain rule there is an exact identity
+\begin{equation}\label{eq:generator}
+ S_\varepsilon(z)-z=\varepsilon\int_0^T
+ D\Pi(y_\varepsilon(t,z))\,Y_\delta(y_\varepsilon(t,z))\dd t .
+\end{equation}
+The response $X_\delta(z)=\partial_\varepsilon S_\varepsilon(z)|_0$ is this integral on the reference path. All tests use the same unaltered orbit.
+
+\begin{lemma}[Local span]\label{lem:span}
+At any mark in the comparison chart with $p\ne0$ or $dV\ne0$, short-passage responses span the $2m$-dimensional tangent space.
+\end{lemma}
+\begin{proof}
+Suppose a linear functional $\ell$ annihilates the responses. Set $Q=\ell\circ\Pi$. Write $DQ=(L_q,C_v,\xi)$ for its position, velocity and Hubble components on the reference arc. Equation~\eqref{eq:generator} gives
+\begin{equation}\label{eq:pair}
+ \int_0^T \big[-C_v(J\,d\delta)+\kappa\xi\delta/3\big]\dd t=0 .
+\end{equation}
+\newpage
+Choose a linear functional $\alpha$ with $\alpha(\dot q)\ne0$ on $0<t\leq T$, shrinking $T$ before choosing any test. For $v_b\ne0$ take $\alpha$ non-zero on $Bv_b$. For $v_b=0$, $\ddot q(0)=-BJ\,dV\ne0$ by invertibility and duality. Taking $\alpha$ non-zero on this acceleration gives the required sign for small positive time. We can also arrange that
+\begin{equation}\label{eq:gap}
+ H>0,\qquad \mathcal A=\kappa w+\dot H>2H^2\qquad(0<t\leq T)
+\end{equation}
+since $\dot H_b>0$.
+
+\paragraph{Tests along the arc.}
+Let $h\in C_c^\infty(0,T)$. Invert the strictly monotone coordinate $\alpha(q(t))$ on the open arc. Compose $h$ with this inverse, extend by zero in the scalar argument and evaluate at $\alpha(q)$. Multiply by a chart cut-off equal to one near the compact arc to obtain a perturbation $E(h)$ avoiding both endpoints. On the open arc it satisfies
+\[
+ E(h)=h(t),\qquad dE(h)=\frac{\dot h(t)}{\alpha(\dot q)}\alpha .
+\]
+For any other covector $\beta$ the change $E(h)\beta(q)-E(h\,\beta(q(\cdot)))$ vanishes on the arc and has differential
+\[
+ h(t)\left(\beta-\frac{\beta(\dot q)}{\alpha(\dot q)}\,\alpha\right).
+\]
+Using this change in~\eqref{eq:pair} and varying $h$ gives $C_v(J\beta)=\lambda\beta(\dot q)$, where $\lambda=C_v(J\alpha)/\alpha(\dot q)$. Since $J$ is onto, $C_v=\lambda\ip v{\cdot}$. In arclength this is just $\lambda=C_v/v$, identifying the covector with its scalar component. Applying~\eqref{eq:pair} to $E(h)$ now gives
+\[
+ 0=\int_0^T(-\lambda\dot h+\kappa\xi h/3)\dd t
+  =\int_0^T(\dot\lambda+\kappa\xi/3)h\dd t .
+\]
+Thus $\dot\lambda=-\kappa\xi/3$ in the interior, without division by the speed at the mark.
+
+\paragraph{Eliminating the annihilator.}
+Set $u=C_v(v)$ and $G_V=dV(Bv)$. Differentiate $DQ\,X=0$ in a fixed direction and use symmetry of the Hessian to obtain $\frac{d}{dt}DQ=-DQ\,DX$. The Hubble direction and the moving velocity direction give
+\[
+ \dot\xi=3u+2H\xi,\qquad
+ \dot u=-3Hu-2C_v(J\,dV)+(2\kappa w/3+\dot H)\xi .
+\]
+Indeed $DX(0,v,0)=(Bv,-3Hv-2K(v,v),-2\kappa w/3)$. Adding $DQ\,X=0$ to the product rule for $u$ cancels the connection terms. Comparing with the derivative of $u=\lambda w$, using $\dot w=-6Hw-2G_V$, gives
+\begin{equation}\label{eq:sign}
+ \mathcal A\xi+3Hu=0,\qquad
+ H\frac{d}{dt}\xi^2=-2(\mathcal A-2H^2)\xi^2 .
+\end{equation}
+Continuity in the first identity gives $\xi(0)=0$ since $\mathcal A(0)>0$. By~\eqref{eq:gap}, $\xi^2$ is non-increasing, so $\xi=u=0$. Since $w>0$ in the interior, $C_v=0$. Applying the differentiated identity to $(0,z,0)$ for fixed $z$ yields $L_q(Bz)=0$. Thus $DQ=0$ on the arc and at the mark by continuity. Differentiating $Q\circ b=\ell$ gives $\ell=0$.
+\end{proof}
+\newpage
+
+\section{From local responses to a probability}\label{sec:glue}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:selection}]
+On any compact comparison window $C$ the Jacobian determinant is positive for small $|\varepsilon|$ by compactness and $S_0=\mathrm{id}$. Its derivative at zero is the trace of $DX_\delta$. Differentiating~\eqref{eq:blind} gives
+\[
+ \int f(z)\,\operatorname{div}\big((\psi j)X_\delta\big)(z)\dd z=0 .
+\]
+The factor multiplying $f$ in the differentiated integrand is uniformly bounded on $C$ for small parameters. Local integrability suffices, and the derivative vanishes off the support of the test. Since $j$ is smooth and positive, $\psi j$ ranges over all compactly supported smooth tests in the comparison domain. Conversely a constant density satisfies~\eqref{eq:blind}, by integration of a compactly supported divergence.
+
+At a mark covered by Lemma~\ref{lem:span} choose $2m$ responses forming a basis. On a smaller ball the same fields $X_i$ form a smooth frame. Write any constant coordinate vector $e$ as $\sum_i a_i X_i$ with smooth coefficients. Testing each identity with $a_i\psi$ and adding gives
+\[
+ \int f\,\partial_e\psi\dd z=0.
+\]
+Convolution with a smooth approximate identity has zero derivative on each smaller concentric ball for sufficiently small radii of the kernel. The convolutions are constant there and converge almost everywhere to $f$. Thus $f$ is locally constant up to null sets.
+
+\paragraph{Several fields.} On a connected field patch, rescaling $p$ by $R(q)$ identifies the punctured region with the product of the patch and the punctured unit ball. The latter is connected for $m\geq2$. The local constants agree on nonempty open overlaps, which have positive measure. A countable subcover keeps the union of exceptional sets null. Fibrewise orthogonal invariance transfers this conclusion to the measurable reference frame. Connectedness of $M$ then gives one constant. The zero section has measure zero by fibre integration. The proof therefore also permits a constant potential in these dimensions.
+
+\paragraph{One field.}
+The circle cut and the frozen set $\{(\phi,0):V'(\phi)=0\}$ are null. In the remaining strip, each sign of $P$ gives a connected half, using $P/R$ as coordinate. Some $\phi\in(0,L)$ has $V'(\phi)\ne0$ by the mean value theorem. The fibre there connects the halves. Other remaining zero momenta lie in their closure. The argument by overlaps again gives a single constant.
+
+\paragraph{Sampling.}
+Fibre integration gives $Z=W^m\omega_m\int_M R^m\dd\vol_g$, finite and strictly positive by compactness. Normalisation proves Theorem~\ref{th:selection}. For measurable $E\subset M$ and $F\subset\R^m$, in any measurable orthonormal frame,
+\[
+ \Prob\{\phi_b\in E,\ p/R(\phi_b)\in F\}
+ =\frac{\int_E V^{-m}\dd\vol_g}{\int_M V^{-m}\dd\vol_g}
+  \frac{\vol(F\cap B_1)}{\omega_m}.
+\]
+Thus one can draw the field and a vector in the unit ball $B_1$ independently, rescale the latter by $R$ and solve the strictly increasing radial equation. For $0\le s\le t\le1$ the shell $s\le |p|/R<t$ has probability $t^m-s^m$. In one field $Z=2WC_\kappa\int_0^L V^{-1}\dd\phi$.
+\end{proof}
+\newpage
+
+\section{Where a past-directed geodesic goes}\label{sec:bgv}
+
+From the marked minimum, follow the expanding phase up to its first loss of positive acceleration or an earlier time. For the comoving congruence $u=\partial_t$, Section~\ref{sec:geometry} gives $\nabla_Xu=HX$ in each spatial direction $X$. Thus the directional expansion of Borde, Guth and Vilenkin \citep{1} is $H$.
+
+Orient the parameter $s$ to the future for the calculation of positive lengths. For $x(s)\in S^3\subset\R^4$ the equations are $t^{\prime\prime}=-a^2H|x^\prime|^2$ and $x^{\prime\prime}=-|x^\prime|^2x-2Ht^\prime x^\prime$. In particular $D_s x'+2Ht'x'=0$, with the derivative taken in $\gamma$. Hence $a^2 x'$ is parallel and $k=a^2|x'|_\gamma$ is constant. For a null or non-comoving timelike geodesic $k>0$. Put $\epsilon=0$ and $1$ in the two cases, respectively. Then
+\[
+ (t')^2=\epsilon+k^2/a^2,\qquad
+ -\frac{t^{\prime\prime}}{(t^\prime)^2-\epsilon}=H.
+\]
+The measured rate is unchanged by parameter reversal. With null affine parameter and timelike proper time we obtain
+\[
+\begin{array}{c|cc}
+ & ds/dt & \mathcal S(a)\\ \hline
+ \text{null} & a/k & a/k\\[2pt]
+ \text{timelike} & a/\sqrt{a^2+k^2} & \operatorname{arsinh}(a/k)
+\end{array}
+\]
+so that $d\mathcal S/ds=H$. For $t_i<t_f$ this gives
+\begin{equation}\label{eq:bgv}
+ \overline H\,\Delta s=\int_{s_i}^{s_f}H\dd s=\mathcal S(a_f)-\mathcal S(a_i)\leq \mathcal S(a_f).
+\end{equation}
+A positive lower bound on the averages as the initial endpoint is moved back bounds the past length uniformly. A positive average on just one finite segment does not give this conclusion for longer segments.
+
+For a fixed endpoint $t_f>0$ in the expanding region, the integral from the mark is positive and the two parameter weights are finite. On $[0,t_f]$ the scale is bounded above and away from zero. The norm and momentum equations bound the tangent, and $|t'|\geq k/\max a>0$. Compactness of the spatial sphere and local continuation therefore give a crossing in finite parameter, unique since $t'$ keeps its sign. The endpoint is the regular slice of Theorem~\ref{th:selection}. Reweighting marks by a bounded positive density and normalising leaves~\eqref{eq:bgv} unchanged on each orbit. The length bound alone cannot choose a law.
+
+\begin{lemma}[Geodesic continuation]\label{lem:complete}
+If the smooth scale is defined for all $t\in\R$ and $a\geq a_b>0$, the spacetime is geodesically complete.
+\end{lemma}
+\begin{proof}
+For any affinely parametrised geodesic, normalise its squared norm to $-1,0$ or $1$. Then $|t'|\leq\sqrt{1+k^2/a_b^2}$ and $|x'|_\gamma\leq k/a_b^2$. On a finite parameter interval time remains bounded and the spatial base is compact. The geodesic and its tangent stay in a compact part of the tangent bundle, so the geodesic extends. This includes spacelike geodesics with turning points.
+\end{proof}
+On a complete history with $a(t)\to\infty$ as $t\to-\infty$, the moving causal geodesic reaches every earlier finite time by the same compact-interval argument. Eventually $a_i>a_f$, making~\eqref{eq:bgv} negative. The open set constructed in Theorem~\ref{th:exit} has this property.
+\newpage
+
+\section{A positive probability of complete histories with an exit}\label{sec:exit}
+
+Use an arclength coordinate $\phi$ on a circle of circumference $L=2\pi F$. Consider
+\begin{equation}\label{eq:cos}
+ V(\phi)=V_{\min}+\frac{V_1}{2}\big(1+\cos(\phi/F)\big),\quad
+ \kappa F^2\geq12,\quad 0<V_{\min}\leq\frac{V_1}{80\kappa F^2},\quad F>0 .
+\end{equation}
+Write $V_{\max}=V_{\min}+V_1$ and take $P=p$ in arclength coordinates. The signed fraction $U=P/R(\phi_b)$ is independent of $\phi_b$. Their joint distribution and the normalising constant are
+\begin{equation}\label{eq:sample}
+ d\Prob=\frac{\sqrt{V_{\min} V_{\max}}}{2\pi F}\frac{d\phi_b}{V(\phi_b)}\,
+ \frac{dU}{2},\qquad -1<U<1,\qquad
+ Z=\frac{4\pi F W C_\kappa}{\sqrt{V_{\min} V_{\max}}} .
+\end{equation}
+For a direct integral calculation put $A_0=V_{\min}+V_1/2$, $B_0=V_1/2$, $D=\sqrt{A_0^2-B_0^2}$ and $x=\phi/F$. A primitive of $1/V$ with respect to $\phi$ is
+\[
+ \frac F D\left[x-2\arctan\left(\frac{B_0\sin x}{A_0+B_0\cos x+D}\right)\right].
+\]
+The denominator is positive. Differentiation uses $D^2=A_0^2-B_0^2$, and the arctangent returns to zero at $2\pi$. This proves \eqref{eq:sample} without any branch choice at the minimum.
+
+\begin{theorem}[Two expanding directions away from one minimum]\label{th:exit}
+For every finite $N\geq0$, the model \eqref{eq:cos} has a non-empty open set of marks of positive probability with the following properties. The solution exists for all cosmic times, is geodesically complete and has exactly one zero of $H$. In each direction away from the mark, using time increasing in that direction, expansion accelerates for more than $N$ e-folds and later strictly decelerates on an open interval. In both directions $a\to\infty$ and $\rho\to V_{\min}$.
+\end{theorem}
+
+Here an exit means a transition to deceleration. This assertion concerns the homogeneous scalar and includes no mechanism for thermalisation. A later period of acceleration is consistent with the positive vacuum energy.
+
+\begin{lemma}[Survival]\label{lem:survive}
+For a smooth periodic potential with $V\geq V_{\min}>0$, suppose $H(t_1)>0$ and
+\begin{equation}\label{eq:survive}
+ \kappa^3 V_{\min}^2 a(t_1)^6\rho(t_1)>27 .
+\end{equation}
+Then expansion continues for all future times and $a\to\infty$.
+\end{lemma}
+\begin{proof}
+While $H\geq0$ the energy is non-increasing and
+$\frac{d}{dt}(a^6\rho)=6Ha^6V\geq0$. Thus
+\[
+  (\kappa a^2\rho)^3\geq\kappa^3 V_{\min}^2 a(t_1)^6\rho(t_1)>27.
+\]
+A first zero of $H$ would give equality with $27$ by \eqref{eq:ode}. In fact $\dot a^2=\kappa a^2\rho/3-1$ has a strictly positive lower bound. On any finite future interval $v$ and $H$ stay bounded by the initial energy, and $a$ is bounded above by an exponential and below by $a(t_1)$. The lifted field has bounded speed and hence remains bounded on such an interval. These bounds permit continuation past any finite endpoint. The lower bound on $\dot a$ proves the assertion.
+\end{proof}
+\newpage
+
+\begin{lemma}[Deceleration on the first descent]\label{lem:roll}
+Suppose a solution of \eqref{eq:cos} expands for all subsequent times and at some time has $v>0$ and $0<\phi<\pi F-d$, where $d=2/\sqrt{6\kappa}$. It reaches $\pi F$ with $\rho\geq 8V_{\min}/5$. In particular $\ddot a<0$ there.
+\end{lemma}
+\begin{proof}
+Until the minimum, $\frac{d}{dt}(a^3v)=-a^3V'>0$, so the motion remains rightwards. If it never reaches the minimum, $\phi$ has a limit and $v$ is integrable. Bounded energy bounds $v,H$ and $\dot v$, so $v\to0$ (otherwise uniformly wide positive excursions contradict integrability). The equation for $\dot v$ rules out a limiting point with $V'<0$. The only possible limit is therefore $\pi F$, with $\rho\to V_{\min}$.
+
+On the descent,
+\[
+ -\frac{d\log\rho}{d\phi}=\frac{3Hv}{\rho}\leq\sqrt{6\kappa},
+\]
+using $H^2\leq\kappa\rho/3$ and $v^2\leq2\rho$. Thus from $\pi F-d$ onwards the energy is at least $V(\pi F-d)e^{-2}$. To evaluate this bound set $s=d/F$, so $s^2=2/(3\kappa F^2)\leq1$. The alternating cosine series gives $1-\cos s\geq 11s^2/24$, whence
+\[
+ V(\pi F-d)\geq V_{\min}+\frac{11V_1}{72\kappa F^2}
+ \geq\frac{119}{9}V_{\min}>\frac85 e^2 V_{\min} .
+\]
+For the last inequality $e^2<8$ suffices, for example by summing the exponential series for $e$ through $1/4!$ and bounding the remainder by $(1/5!)/(1-1/6)$. This contradicts asymptotic approach to the minimum. At the finite crossing $v^2=2(\rho-V_{\min})\geq6V_{\min}/5>V_{\min}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exit}]
+In fixed units, use dimensionless numerical values and set
+\[
+ S=\phi^2+v^2,\qquad C=1+V_1/(2F^2),\qquad
+ b=\min\{F^2/4,V_1/4\},\qquad \mathcal L(T)=1+\kappa V_1 T^2/12 .
+\]
+Choose $T>1$ so large that $\mathcal L(T)>e^N$ and $V_{\min} \mathcal L(T)^2>2V_{\max}$. Take the lift near the top $\phi=0$ and impose
+\begin{equation}\label{eq:cone}
+ 0<\phi_b,\qquad S_b e^{CT}<b,\qquad
+ |v_b|<\min\left\{\frac{\phi_b}{2T},\frac{V_1\phi_b T}{8F^2}\right\}.
+\end{equation}
+These conditions hold for $v_b=0$ and sufficiently small $\phi_b>0$. In $S\leq b$ we have $|\phi|\leq F/2$, $v^2\leq V_1/4$ and $\cos(\phi/F)\geq7/8$, so $V-v^2\geq V_1/2$. In particular the initial data define regular bounces. The strict inequalities and the diffeomorphism of Section~\ref{sec:geometry} give an open set $E_T$ of positive canonical volume.
+
+Up to a first contact with $S=b$, acceleration is positive and $H\geq0$. The inequalities $|V'|\leq V_1|\phi|/(2F^2)$ and $2|v\phi|\leq S$ give
+\[
+ \dot S=2\phi v-6Hv^2-2v V'\leq CS .
+\]
+Multiplication by $e^{-Ct}$ excludes first contact through $T$. As in Lemma~\ref{lem:survive}, the expanding solution cannot end at a finite time with these bounds. Integrating $\ddot a\geq a_b\kappa V_1/6$ twice gives $a(T)\geq a_b\mathcal L(T)$. Since $\rho_b<2V_{\max}$, the constraint gives $\kappa V_{\min} a(T)^2>3$. This implies \eqref{eq:survive} since $\rho(T)\geq V_{\min}$. Expansion continues for ever.
+
+We next show that the field is descending at time $T$. As long as $\phi>0$ up to time $T$, the momentum $a^3v$ increases, so $v\geq-|v_b|$. Hence $\phi(t)\geq\phi_b-|v_b|t>\phi_b/2$ on $[0,T]$, by a first-contact argument. Since $\sin x\geq x/2$ on $[0,1/2]$,
+\[
+ \frac{d}{dt}(a^3v)\geq a_b^3\frac{V_1\phi_b}{8F^2}\quad (0\leq t\leq T).
+\]
+Integration and the second velocity bound give $v(T)>0$. Also $F/2<\pi F-d$. Lemma~\ref{lem:roll} now gives strict deceleration after the initial $N$ e-folds, and continuity gives an open interval of it. All the bounds in \eqref{eq:cone} are invariant under $v_b\mapsto-v_b$, so the argument applies in the other direction as well.
+\newpage
+
+To determine the limiting energy, first show that the initial energy of each chosen mark is strictly below the maximum. Multiplying the two velocity bounds in \eqref{eq:cone} gives $v_b^2<V_1\phi_b^2/(16F^2)$. Since $1-\cos x\geq x^2/4$ for $|x|\leq1/2$, we have $V_{\max}-V(\phi_b)\geq V_1\phi_b^2/(8F^2)$ and hence $\rho\leq\rho_b<V_{\max}$. At late times $H$ is bounded above and bounded away from zero by \eqref{eq:ode}. Choose a constant $K_0>0$ with $3K_0H\geq1+9H^2/2+V_1/(2F^2)$ there. Then $\mathcal J=K_0\rho+vV'$ is bounded below and
+\[
+ \dot{\mathcal J}=(-3K_0H+V'')v^2-3HvV'-(V')^2\leq-v^2-\tfrac12(V')^2 .
+\]
+Since $F^2(V')^2=(V-V_{\min})(V_{\max}-V)$ and $V_{\max}-V\geq V_{\max}-\rho_b>0$, the right side is at most $-c_0(\rho-V_{\min})$ for some $c_0>0$. If the decreasing energy had limit above $V_{\min}$, then $\mathcal J$ would decrease without bound. Thus $\rho\to V_{\min}$ on each outward branch.
+
+On the two branches $a\geq a_b>0$, with $H$ vanishing only at the mark. Lemma~\ref{lem:complete} proves completeness. Section~\ref{sec:bgv} now gives the eventual change of sign of the average into the extended past.
+\end{proof}
+\paragraph{An explicit probability bound.}
+Write $c=\min\{1/(2T),V_1T/(8F^2)\}$ and $r^2=be^{-CT}/(1+c^2)$, with $r>0$. The triangle $0<\phi_b<r$, $|v_b|<c\phi_b$ lies inside \eqref{eq:cone}. At each fixed $\phi_b$ its momentum interval has half-width $c\phi_b[3/(\kappa(V(\phi_b)+c^2\phi_b^2/2))]^{3/2}$. The energy in the denominator is less than $2V_{\max}$. Integration yields the conservative lower bound
+\begin{equation}\label{eq:positive}
+ \Prob(E_T)>\frac{W c r^2}{Z}\left(\frac{3}{2\kappa V_{\max}}\right)^{3/2}>0 .
+\end{equation}
+
+\paragraph{Conditioning on complete exits.}
+For the cosine model let $D_N$ consist of marks whose solutions exist for all time with $\sigma H(\sigma t)>0$ for $t>0$ and $\sigma=\pm1$. On each side require in addition that some $0<t<u$, possibly depending on the side, satisfy
+\[
+ w(\sigma s)<V(\phi(\sigma s))\quad(0\leq s\leq t),\qquad
+ a(\sigma t)>a_b e^N,\qquad w(\sigma u)>V(\phi(\sigma u)).
+\]
+\begin{theorem}[Conditional law]\label{th:event}
+The event $D_N$ is Borel and contains $E_T$. Each mark in $D_N$ determines a unique geodesically complete solution with a strict deceleration interval on each side. For $D=E_T$ or $D=D_N$ and any measurable event $E$,
+\begin{equation}\label{eq:conditional}
+ \Prob(E\mid D)=\frac{\mu(D\cap E)}{\mu(D)}
+ =\frac{\int_{D\cap E}d\phi\,dP}{\int_D d\phi\,dP}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each positive integer $j$, existence through $[-j,j]$ and the two strict signs for $1/j\leq t\leq j$ are open conditions by continuous dependence on compact time intervals. Intersect them over $j$. The additional test for fixed $t,u$ on either side is likewise open on its finite-time domain. Taking the union over pairs and intersecting the two sides proves measurability. The construction of Theorem~\ref{th:exit} gives $E_T\subset D_N$. Uniqueness follows from~\eqref{eq:recover} and the evolution equations, completeness from $a\geq a_b$ and Lemma~\ref{lem:complete}, and strict deceleration on an interval from continuity. Equations~\eqref{eq:law} and~\eqref{eq:positive} give the ratio.
+\end{proof}
+Selection precedes conditioning. We impose no stationarity test on the conditional law. The energy limits and the sign of the extended average were proved on $E_T$. Neither is needed for~\eqref{eq:conditional}.
+\newpage
+
+\section{What the selection result requires}
+
+\paragraph{Earlier work.}
+The canonical measure on cosmological solutions was constructed by Gibbons, Hawking and Stewart \citep{3}. Page \citep{4} proved finiteness for nonsingular closed universes with a massive scalar and positive cosmological constant. He bounded the volume using local extrema and used a global minimum to address repeated crossings. Equation~\eqref{eq:law} counts marked local minima, with no restriction on the distant future or past. A history with two regular minima can therefore contribute twice here. Chen’s PC-6472 submission \citep{2} also uses the finite-length identities and continuation across a classical minimum. Its radiation and Casimir models do not furnish the scalar probability in \eqref{eq:law}. The concerns of Schiffrin and Wald \citep{5} about probability in cosmology remain relevant, particularly the effect of omitted degrees of freedom.
+
+Lilley, Lorenz and Clesse \citep{6} studied inflation after a bounce. Easson \citep{7} gives a complete curvature-bounce model with a canonical scalar and positive vacuum offset. The existence of a bounce leaves its weight undetermined. Lebowitz, Aizenman and Goldstein \citep{8} studied selection by stability under changes of dynamics in finite classical systems. In the present model Lemma~\ref{lem:span} allows us to vary just the scalar potential.
+
+Remmen and Carroll \citep{9} asked whether a conserved measure on the effective $(\phi,\dot\phi)$ plane of a spatially flat model is unique. Han and Chen \citep{10} challenged uniqueness for a quadratic potential. Condition~\eqref{eq:blind} compares different dynamics on a section in the closed model.
+
+\paragraph{A limitation on duration laws.}
+Even a known shrinking region of initial data does not determine the conditional distribution for every continuous density. For example, in coordinates $(u_+,u_-)$ on $(-1,1)^2$ set $N_\pm=-\log|u_\pm|/\lambda$ with $\lambda>0$, ignoring the null axes. For constant area density the two excesses over any non-negative thresholds are independent exponentials of rate $\lambda$. For the continuous probability density $3u_+^2/4$ the same calculation gives, for $x,y\geq0$,
+\[
+ \Prob(N_+>n_++x,\ N_->n_-+y\mid N_+>n_+,\ N_->n_-)
+ =e^{-3\lambda x-\lambda y}.
+\]
+Indeed integration of $u_+^2$ over a symmetric interval is proportional to the cube of its half-width. A replacement by the central density in a relative asymptotic requires a positive central value. This example concerns the conditioning argument alone. No duration distribution for \eqref{eq:cos} is assumed here.
+
+\paragraph{Scope.}
+The physical input is the passage comparison \eqref{eq:blind}, together with the specified ensemble of regular marked minima. The Einstein--scalar equations then supply the matching rule, including the state entering from the contracting side. The argument assigns no state to inhomogeneous perturbations. It does not address singular past limits, quantum gravity or the probability that a cosmology belongs to this class.
+\newpage
+\section*{Formal verification}
+In the Lean namespace \lean{PC6472}, two results prove the selection and local matching statements of Theorem~\ref{th:selection}. For a circle see \lean{Physics.periodic\_selection}, and for $m\geq2$ see \lean{Multi.marked\_probability}. The lemma \lean{Unified.blind\_iff} identifies the signed plane determinant test with~\eqref{eq:blind} for exactly the same one-field comparisons. The response and its spanning property are derived in both developments.
+
+For the cosine model, \lean{main} proves the joint law and the construction in Theorem~\ref{th:exit}, including the geodesic crossing. The larger event in Theorem~\ref{th:event} is treated by \lean{selected\_exits}. The calculation on the square is \lean{Tails.counterexample}.
+
+The one-field proof includes the spacetime reduction in a concrete sphere model and the pullback from the homogeneous Lagrangian. For several fields the formal proof begins with the reduced equations and momentum convention. Their spacetime and variational interpretation in Section~\ref{sec:geometry} is given in writing. Global exit and completeness conclusions are confined here to the one-field example. The accompanying report identifies the inputs, proof files and verification records.
+
+\section*{References}
+\begingroup\small
+\referenceitem{1}A. Borde, A. H. Guth and A. Vilenkin. \href{https://doi.org/10.1103/PhysRevLett.90.151301}{Inflationary spacetimes are not past-complete}. \emph{Physical Review Letters} \textbf{90}, 151301 (2003).
+
+\referenceitem{2}T. Chen. \href{https://github.com/TianyuCodings/physics-commons-solutions/blob/ddd205621a0bf484059429d48c0e56734b00478b/PC-006472/submission/SOLUTION.md}{PC-6472 submission on de Sitter and radiation/Casimir cosmologies with tensor modes}. Physics Commons, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11834}{issue \#11834} (2026).
+
+\referenceitem{3}G. W. Gibbons, S. W. Hawking and J. M. Stewart. \href{https://doi.org/10.1016/0550-3213(87)90425-1}{A natural measure on the set of all universes}. \emph{Nuclear Physics B} \textbf{281}, 736--751 (1987).
+
+\referenceitem{4}D. N. Page. \href{https://doi.org/10.1088/1475-7516/2011/06/038}{Finite canonical measure for nonsingular cosmologies}. \emph{Journal of Cosmology and Astroparticle Physics} \textbf{06}, 038 (2011).
+
+\referenceitem{5}J. S. Schiffrin and R. M. Wald. \href{https://doi.org/10.1103/PhysRevD.86.023521}{Measure and probability in cosmology}. \emph{Physical Review D} \textbf{86}, 023521 (2012).
+
+\referenceitem{6}M. Lilley, L. Lorenz and S. Clesse. \href{https://doi.org/10.1088/1475-7516/2011/06/004}{Observational signatures of a non-singular bouncing cosmology}. \emph{Journal of Cosmology and Astroparticle Physics} \textbf{06}, 004 (2011).
+
+\referenceitem{7}D. A. Easson. \href{https://arxiv.org/abs/2604.27103}{Geodesically complete curvature-bounce inflation}. \href{https://doi.org/10.1088/1475-7516/2026/08/040}{\emph{Journal of Cosmology and Astroparticle Physics} \textbf{08}, 040 (2026)}.
+
+\referenceitem{8}J. L. Lebowitz, M. Aizenman and S. Goldstein. \href{https://doi.org/10.1063/1.522681}{On the stability of equilibrium states of finite classical systems}. \emph{Journal of Mathematical Physics} \textbf{16}, 1284--1287 (1975).
+
+\referenceitem{9}G. N. Remmen and S. M. Carroll. \href{https://doi.org/10.1103/PhysRevD.88.083518}{Attractor solutions in scalar-field cosmology}. \emph{Physical Review D} \textbf{88}, 083518 (2013).
+
+\referenceitem{10}Y. Han and L. Chen. \href{https://doi.org/10.1103/1h9f-61nj}{Comment on “Attractor solutions in scalar-field cosmology” and “How many e-folds should we expect from high-scale inflation?”} \emph{Physical Review D} \textbf{111}, 123537 (2025).
+
+\endgroup
+\end{document}
