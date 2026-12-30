@@ -14,3 +14,7 @@ The archive and checked sources contain 89 Lean modules and 758 distinct audited
 - Archive SHA-256: `5b4e2571d16dad227f94bb3449f61635a2dbebe25ffce7dc8650563ce2725ce6`
 
 Research contact: armotresearch@gmail.com.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
