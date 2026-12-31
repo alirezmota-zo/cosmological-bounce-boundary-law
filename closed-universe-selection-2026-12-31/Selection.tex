@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ali Reza Motavalli},pdftitle={A complete closed universe and the state entering a flat inflationary patch}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\M}{\mathcal M_+}
+\newcommand{\BD}{\mathrm{BD}}
+\newcommand{\sech}{\operatorname{sech}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{A complete closed universe and the state\\ entering a flat inflationary patch}
+\author{Ali Reza Motavalli\thanks{Independent researcher. \href{mailto:armotresearch@gmail.com}{armotresearch@gmail.com}}}
+\date{\normalsize\emph{For Zohre}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+What data enter an expanding region across its past null boundary? We consider the future of a comoving worldline in a closed Friedmann universe, with noncompact Cauchy surfaces in the region. We require null completeness of the parent and nonnegative averaged null Ricci curvature on its achronal null lines. These conditions force the parent to be de Sitter space. For a minimally coupled free scalar of positive mass the semiclassical Einstein equation then fixes the global state. It is the Bunch--Davies vacuum, even when no symmetry or Gaussianity is imposed on the state. We prove this by deriving positivity of the differentiated horizon covariance from bulk positivity and recovering the global field from its horizon data. The vacuum energy fixes a unique curvature on a specified branch at finite gravitational coupling. The averaged curvature condition is a physical assumption.
+\end{abstract}
+
+\section{The selection principle}
+
+The Borde--Guth--Vilenkin argument bounds the past length of a geodesic with positive average expansion \cite{BGV}. A finite length within an expanding region leaves open what geometry and matter the geodesic encounters at its past limit. We ask this question for a region whose past limit lies inside a larger universe.
+
+Let the parent have metric
+\begin{equation}\label{metric}
+ g=a(\zeta)^2\bigl(-\dd\zeta^2+\dd\chi^2+\sin^2\chi\,\dd\Omega_2^2\bigr),
+ \qquad 0<\zeta<L,\quad 0\le\chi\le\pi ,
+\end{equation}
+with full round spatial three-spheres and $a$ smooth and positive. Take $\M=I^+(\gamma)$ for the comoving worldline at $\chi=0$ extending to the past end. Require $\M$ to be proper, with noncompact Cauchy surfaces. This is a condition on the region. Spatial slices of the parent are compact. An infinite conformal past would give $I^+(\gamma)=M$, so we have placed its finite past end at zero.
+
+Require null completeness of the parent in both directions. Along every complete achronal null geodesic with affine tangent $k=\partial_v$, assume
+\begin{equation}\label{average}
+ \liminf_{j\to\infty}\int f_j^2\,\Ric(k,k)\,\dd v\ge0,
+ \qquad \int (f_j')^2\,\dd v\longrightarrow0
+\end{equation}
+for some real smooth compactly supported cutoffs equal to one on every fixed compact interval for all sufficiently large $j$. A convergent nonnegative two-sided integral, with the two tails converging separately, suffices. Take a fixed smooth plateau with monotone ramps and dilate it. Integration by parts against a tail primitive bounds the ramp error by the supremum of the primitive on that tail. Graham and Olum \cite{GO} considered averaged matter energy on complete achronal lines in self-consistent spacetimes. With $I,J$ present in the field equation below, \eqref{average} concerns the total effective source. Rosso \cite{Rosso} proved an averaged energy inequality for quantum fields on fixed de Sitter space. The hypothesis here concerns the parent before its geometry has been determined.
+
+The matter is one free real scalar field satisfying $(\Box_g-m^2)\varphi=0$, $m>0$. We allow regular states of the Weyl algebra with finite smeared second moments and a global Hadamard two-point function. With fixed locally covariant renormalization, let
+\begin{equation}\label{sce}
+ G_{ab}+\Lambda g_{ab}+\alpha I_{ab}+\beta J_{ab}
+       =\kappa\av{T_{ab}}_\omega,\qquad \Lambda>0,\quad\kappa=8\pi G>0 .
+\end{equation}
+Here $I,J$ are the metric variations of the scalar curvature squared and Ricci curvature squared actions. Fix the finite renormalizations once and for all.
+
+On de Sitter space of curvature $x=H^2$, define $\rho(x)$ by $\av{T_{ab}}_{\BD}=-\rho(x)g_{ab}$ in the Euclidean vacuum. This definition supplies a function of the theory parameters without any assumption on the unknown state. Put $x_0=\Lambda/3$ and $D=[x_0/2,3x_0/2]$. We select the branch on which $X=(1+\dot a^2)/a^2$ lies in $D$ on at least one closed slice, with dot denoting proper time derivative. Take parameters satisfying
+\begin{equation}\label{branch}
+ \kappa\sup_D|\rho|<3x_0/2,\qquad \kappa\sup_D|\rho'|<3 .
+\end{equation}
+
+\begin{theorem}\label{main}
+Under these conditions there is exactly one parent geometry and state up to isometry. One has
+\[
+ L=\pi,\qquad a(\zeta)=\frac1{H\sin\zeta},\qquad
+ 3H^2=\Lambda+\kappa\rho(H^2),\qquad H^2\in D.
+\]
+The region is the expanding planar patch. Its past boundary is a complete null hypersurface with round sections of radius $1/H$ and zero null second fundamental form. The entering state is the restriction of the global Bunch--Davies vacuum. On the boundary, the covariance of $H^{-1}\partial_v\varphi$ smeared with a smooth compactly supported test $f(v,n)$ is
+\begin{equation}\label{boundary}
+ \mathcal L[f]=\frac1{4\pi}\int_{S^2}\dd n\int_0^\infty
+  q\,|\widehat f(q,n)|^2\,\dd q,\qquad
+ \widehat f(q,n)=\int_{\R}e^{iqv}f(v,n)\,\dd v,
+\end{equation}
+where $v=-H^{-1}\cot\zeta$ on $\chi=\zeta$ and $\dd n$ is unit spherical area.
+\end{theorem}
+
+The branch restriction only singles out the curvature scale. For each positive root of the consistency equation the geometry and state conclusions hold separately. The theorem concerns an eternally expanding patch of this particular type. It supplies neither an exit from inflation nor a measure on histories with compact Cauchy surfaces in $\M$.
+
+\section{The boundary and the parent}
+
+Light rays travel with unit speed on the conformal sphere, so $\M=\{\chi<\zeta\}$. If $L>\pi$, every slice $\pi<\zeta<L$ is a compact Cauchy surface of $\M$. Indeed a causal curve that stops at an interior time in the full-sphere strip has a spatial limit by the speed bound and can be continued. In the earlier strip a future causal curve from $\chi<\zeta$ retains a strictly positive lower bound on $\zeta-\chi$ and so cannot terminate on the boundary. Thus $L\le\pi$.
+
+Each radial generator of $S=\{\chi=\zeta\}$ is then a complete achronal line. The angular distance between any two of its points equals the conformal time difference. Take affine $s$ with $\dd s=a^2\dd\zeta$. The round screen has area radius $R=a\sin\zeta$, so its shear vanishes and the optical equation gives $2R''/R=-\Ric(k,k)$ with $k=\partial_s$. Setting $b=R'/R$ gives, for compactly supported real $f$,
+\[
+ \int f^2\Ric(k,k)\,\dd s
+ =4\int ff'b\,\dd s-2\int f^2 b^2\,\dd s
+ \le4\int (f')^2\,\dd s-\int f^2 b^2\,\dd s.
+\]
+By \eqref{average} the integral of $b^2$ on every compact interval vanishes. Thus $R=1/H$ is constant. If $L<\pi$ the future affine length would now be finite. Hence $L=\pi$ and the parent is de Sitter space.
+
+In the standard embedding with ambient signature $(-++++)$,
+\[
+ X_0=-\cot\zeta/H,\quad X_4=\cos\chi/(H\sin\zeta),\quad
+ \vec X=\sin\chi\,n/(H\sin\zeta).
+\]
+The region $X_0+X_4>0$ has planar coordinates $e^{HT}=H(X_0+X_4)$, $\vec x=e^{-HT}\vec X$ and metric $-\dd T^2+e^{2HT}\dd\vec x^2$. Its planar time slices are noncompact Cauchy surfaces. Relative to the planar comoving observers the directional expansion is $H$. For conserved spatial momentum magnitude $p>0$ the past null affine length from $T_0$ is $e^{HT_0}/(Hp)$ with $\dd T/\dd\lambda=p e^{-HT}$. The past proper time of a noncomoving timelike geodesic is $H^{-1}\operatorname{arsinh}(e^{HT_0}/p)$. Both follow by integrating the normalization of the tangent. Completeness of the parent extends these curves across $X_0+X_4=0$. On this surface $v=X_0$ is affine and the screen metric is $H^{-2}\dd\Omega_2^2$, independent of $v$.
+
+\section{Bulk positivity at the null boundary}
+
+Write $\lambda$ for the global Euclidean vacuum. Once the geometry is known, every geometric term of \eqref{sce} is proportional to $g_{ab}$. Thus $\av{T_{kk}}_\omega=\av{T_{kk}}_\lambda=0$ on $S$ for $k=\partial_v$. The difference $w=W_\omega-W_\lambda$ of the two-point functions is a smooth real symmetric bisolution. Indeed the commutators agree, and the Hadamard wave front set and its transpose have disjoint frequency orientations \cite{Sanders}. State-independent subtractions cancel. For minimal coupling this gives
+\begin{equation}\label{zero}
+ K=H^{-2}\partial_v\partial_{v'}w|_{S\times S},\qquad K(v,n;v,n)=0 .
+\end{equation}
+Only the smooth difference has been restricted here. Neither undifferentiated two-point distribution is being pulled back to a characteristic surface.
+
+\begin{lemma}\label{positivity}
+For complex $f\in C_c^\infty(\R\times S^2)$,
+$\mathcal L[f]+K[f,f]\ge0$, where $K[f,f]$ denotes integration against $\overline{f(v,n)}f(v',n')$ with measure $\dd v\,\dd n\,\dd v'\,\dd n'$.
+\end{lemma}
+
+\begin{proof}
+Set $U=\zeta-\chi$, $V=\zeta+\chi$ and extend $v=-H^{-1}\cot(V/2)$ off $S$. For a real smooth compactly supported mollifier $\rho_\epsilon(U)=\epsilon^{-1}\rho_1(U/\epsilon)$ of unit integral, smear the bulk field with the density
+\[
+ -H^{-1}\rho_\epsilon(U)\partial_v f(v,n)\,\dd U\,\dd v\,\dd n .
+\]
+The support stays away from both poles for small $\epsilon$. The squared norm in $\omega$ is nonnegative. Its difference from the vacuum squared norm tends to $K[f,f]$ by smoothness. We compute the vacuum limit.
+
+Put $Z=H^2X\cdot X'$ and $h_\pm=3/2\pm\sqrt{9/4-m^2/H^2}$. The vacuum kernel is the boundary value \cite[eqs.~(12)--(16)]{EL}
+\begin{equation}\label{euclidean}
+ W_\lambda=\frac{H^2\Gamma(h_+)\Gamma(h_-)}{16\pi^2}
+ {}_2F_1\left(h_+,h_-\,;2\,;\frac{1+Z-i0\,\operatorname{sgn}(\zeta-\zeta')}{2}\right).
+\end{equation}
+At $Z=1$ its leading term is $H^2/(8\pi^2(1-Z+i0\,\operatorname{sgn}(\zeta-\zeta')))$. The remainder has at most a logarithmic singularity by the hypergeometric equation. Both terms are smooth for $Z<1$.
+
+Write $\Delta U=U-U'$ and similarly for other variables. With $t=1-n\cdot n'$ and azimuth $\phi$ about $n$, $\dd n'=\dd t\,\dd\phi$ and
+\[
+ 1-Z=A(t+D_1),\quad A=\frac{\sin\chi\sin\chi'}{\sin\zeta\sin\zeta'},\qquad
+ D_1=\frac{-2\sin(\Delta U/2)\sin(\Delta V/2)}{\sin\chi\sin\chi'} .
+\]
+Uniformly on the support $A=1+O(\epsilon)$ and $D_1=O(\epsilon)$. For $|D_1|<\delta/2$ the angular integral of the absolute logarithmic remainder over $0<t<\delta$ is bounded by $C\delta(1+|\log\delta|)$. On the complement take the ordinary limit. The resulting kernel depends only on $t$, so this contribution vanishes against the differentiated tests.
+
+For the pole, let $h(t)$ be the azimuthal average of $\partial_{v'}f(v',n')$. Rotational averaging makes $h$ smooth at $t=0$, with $h(0)=\partial_{v'}f(v',n)$. Write $h(t)=h(0)+t h_1(t)$. The angular integral of the second term divided by $t+D_1$ is
+\[
+ \int_0^2 h_1(t)\,\dd t+O\bigl(|D_1|(1+|\log|D_1||)\bigr).
+\]
+For $D_1<0$ this follows by subtracting $h_1(-D_1)$ at the pole and including the bounded residue, and for $D_1>0$ by ordinary integration. Its limit vanishes upon integration against the first differentiated test. The constant term gives $h(0)$ times
+\begin{equation}\label{logdiff}
+ \log(2+D_1)-\log(D_1+i0\,\operatorname{sgn}\Delta\zeta).
+\end{equation}
+
+For precision, the angular integrations can first be done with $\Delta\zeta$ replaced by $\Delta\zeta-i\eta$ in $\cos\Delta\zeta-\cos\Delta\chi$, $\eta>0$. This is the positive-frequency prescription for the pole. Indeed, if $\Theta$ is the full three-sphere distance,
+\[
+ \frac{1}{\cos(\Delta\zeta-i\eta)-\cos\Theta}
+ =2\sum_{j=1}^{\infty}e^{-ij(\Delta\zeta-i\eta)}
+       \frac{\sin(j\Theta)}{\sin\Theta}.
+\]
+The series is the spherical harmonic expansion of the conformal cylinder pole. Its boundary value agrees with the prescribed pole off coincidence. Both have scaling degree two in the four relative coordinates at coincidence, so their difference cannot be supported there. The estimate for $h_1$ holds with the complex $D_1$ too, by subtracting at the point of $[0,2]$ nearest $-\operatorname{Re}D_1$. The lower logarithm then splits into
+\[
+ \log[i\sin((\Delta U-i\eta)/2)]
+ +\log[i\sin((\Delta V-i\eta)/2)]
+ +\log\frac{2}{\sin\chi\sin\chi'} .
+\]
+The split follows by continuity from $\Delta U=\Delta V=0$ with no crossing of the negative real axis by the product for $\eta>0$ and $|\Delta\zeta|<\pi$. Each individual argument avoids that axis for differences strictly between $-2\pi$ and $2\pi$. The limit as $\eta\downarrow0$ exists locally in $L^1$, by domination by a constant plus $|\log|\Delta U||+|\log|\Delta V||$.
+
+After integration against the two mollifiers, replacing $A^{-1}$ by one costs $O(\epsilon(1+|\log\epsilon|))$. The upper logarithm in \eqref{logdiff} tends to a constant. The term depending on $\Delta U$ vanishes against the differentiated tests, as do all additive one-variable terms. Using
+$\sin(\Delta V/2)=H(v-v')\sin(V/2)\sin(V'/2)$,
+the surviving kernel is $-\log[i(v-v'-i0)]/(4\pi)$ on equal angles. The coefficient includes the azimuthal integral $2\pi$ and the two factors $H^{-1}$. Finally,
+\[
+ -\log(\eta+i z)=\int_0^\infty
+   \frac{e^{-q(\eta+i z)}-e^{-q}}{q}\,\dd q .
+\]
+Pairing with the two derivatives and taking $\eta\downarrow0$ gives precisely \eqref{boundary}. This proves the lemma.
+\end{proof}
+
+\section{What zero flux determines}
+
+\begin{lemma}\label{decay}
+There are constants $C,\delta>0$ such that
+\[
+ |K(v,n;v',n')|\le C(1+|v|)^{-1-\delta}(1+|v'|)^{-1-\delta}.
+\]
+The restriction of $w$ to $S\times S$ tends to zero in each argument separately at both ends of the generators.
+\end{lemma}
+\begin{proof}
+In closed proper time $t$ the scale factor is $H^{-1}\cosh Ht$. For each smooth solution the harmonic coefficient $y$ of degree $\ell$ satisfies
+\[
+ \ddot y+d\dot y+Qy=0,\qquad
+ d=3H\tanh Ht,\qquad Q=m^2+\ell(\ell+2)H^2\sech^2 Ht.
+\]
+Use real harmonics. For $t\ge 1/H$ and small $c>0$ form
+$E=(\dot y^2+Qy^2)/2+cy\dot y$. This is comparable to the unmodified energy, uniformly in $\ell$, since $Q\ge m^2$. Also
+\[
+ \dot E=-(d-c)\dot y^2-cQy^2-cd y\dot y+\tfrac12\dot Qy^2 .
+\]
+Here $\dot Q\le0$ and $|cd y\dot y|\le cQy^2/2+c(3H)^2\dot y^2/(2m^2)$. Choosing $c$ small gives exponential decay at a rate independent of $\ell$. The unmodified energy is nonincreasing between zero and $1/H$. Time reversal gives the past estimate.
+
+The smooth Cauchy data on a compact three-sphere have rapidly decreasing coefficients. Polynomial bounds for harmonic multiplicities and derivatives therefore give $O(e^{-\delta H|t|})$ for the solution and its first derivatives in orthonormal frames. For a smooth bisolution use its four joint initial kernels, with zero or one time derivative in each argument. Their double harmonic coefficients decrease rapidly in both degrees. Applying the two fundamental solution matrices gives a product of the estimates, including one derivative in either or both arguments. On $S$, $Hv=\sinh Ht$ and $\partial_v$ has orthonormal components of order $(1+|v|)^{-1}$. This proves both claims.
+\end{proof}
+
+\begin{lemma}\label{fourier}
+The integrated diagonal $\int K(v,n;v,n)\,\dd v$ is nonnegative for each $n$ in every state in the class on fixed de Sitter space. If it vanishes for every $n$, then $K=0$ on $S\times S$.
+\end{lemma}
+\begin{proof}
+Consider the continuous transform
+\[
+ B_{nn'}(q,r)=\int_{\R^2} e^{iqv-irv'}K(v,n;v',n')\,\dd v\,\dd v'.
+\]
+Lemma~\ref{decay} justifies absolute convergence and continuity. Lemma~\ref{positivity} extends to Schwartz tests by multiplying by expanding smooth cutoffs, which converge to the identity in the Schwartz topology on each such test. For tests supported in strictly negative Fourier frequencies, $\mathcal L$ vanishes. Fourier inversion therefore gives a positive kernel $B$ on that half-space. In detail, for any finite list of points $(q_i,n_i)$ with $q_i<0$, take a sum of smooth unit-integral bumps in the frequency and angular variables centered at the points, with arbitrary complex coefficients. Shrinking the bumps gives the positive semidefinite matrix $[B_{n_i n_j}(q_i,q_j)]$ by continuity.
+
+Thus $B_{nn}(q,q)\ge0$ for $q<0$, and for all $q$ by reality and continuity. For $s>0$,
+\[
+ \int_{\R} e^{-s q^2} B_{nn}(q,q)\frac{\dd q}{2\pi}
+ =\int_{\R^2}\frac{e^{-(v-v')^2/(4s)}}{\sqrt{4\pi s}}\,
+ K(v,n;v',n)\,\dd v\,\dd v'.
+\]
+As $s\downarrow0$ the right side tends to the integrated diagonal. Indeed the function of $u$ given by $\int K(v,n;v-u,n)\,\dd v$ is bounded and continuous by Lemma~\ref{decay}. This proves nonnegativity. If the limit is zero, the nonnegative continuous frequency diagonal must vanish. Two by two positivity gives $B_{nn'}(q,r)=0$ for all $q,r<0$.
+
+Every test with smooth compact Fourier support in $q<0$ now has zero quadratic form for $\mathcal L+K$. Cauchy--Schwarz for that positive form annihilates its pairing with every test. Its $\mathcal L$ pairing already vanishes. Applying Fourier bumps once more gives $B_{nn'}(q,r)=0$ for every $q<0$ and arbitrary $r$. Since $B_{nn'}(-q,-r)=\overline{B_{nn'}(q,r)}$, continuity gives all remaining rows. Fourier uniqueness gives $K=0$.
+\end{proof}
+
+By \eqref{zero} the hypothesis of equality holds. With angles fixed, $\partial_v\partial_{v'}w=0$ expresses the horizon restriction as a sum of one-variable functions. Taking the two limits in Lemma~\ref{decay} shows that this sum vanishes.
+
+\section{From the horizon to the full state}
+
+\begin{lemma}\label{caps}
+A smooth real massive Klein--Gordon solution $p$ vanishing on $S$ vanishes everywhere on the parent.
+\end{lemma}
+\begin{proof}
+For $t\ge0$ take the southern static wedge $X_4<-|X_0|$. Its future horizon is $X_4=-X_0$ with $v>0$. Use the future Killing field
+$\xi=-H(X_4\partial_{X_0}+X_0\partial_{X_4})$.
+The conserved current of the classical scalar stress tensor contracted with $\xi$ has zero flux through this horizon. Both $\xi$ and the null normal are tangent to the generators there and $\partial_v p=0$.
+
+Between the southern hemisphere at $t=0$ and the cap at $t=T>0$, conservation equates the two slice energies. The cap has angular radius $\theta_T=\arccos(\tanh HT)$ about the south pole. Since $\sin\theta_T=\sech HT$ and $\theta_T\le(\pi/2)\sin\theta_T$, its physical volume is uniformly bounded:
+\[
+ 4\pi H^{-3}\cosh^3(HT)\int_0^{\theta_T}\sin^2 u\,\dd u
+ \le \frac{4\pi}{3H^3}\cosh^3(HT)\,\theta_T^3 .
+\]
+The time component of $\xi$ is $-\cos\chi$ and the magnitude of its radial orthonormal component is $|\sinh HT\sin\chi|\le1$. The cap energy tends to zero by the decay proved in Lemma~\ref{decay}. On the initial open hemisphere the energy density is
+\[
+ \frac{-\cos\chi}{2}
+ \bigl((\partial_t p)^2+|\nabla_{\rm slice}p|^2+m^2p^2\bigr).
+\]
+It forces zero Cauchy data there. For $t\le0$ take the northern wedge $X_4>|X_0|$ and the opposite boost. Its past horizon is $X_4=-X_0$ with $v<0$. The cap at $-T$ has the same radius, the component bounds are unchanged and the initial weight is $\cos\chi$. This gives zero northern data. By continuity the equatorial data also vanish. Cauchy uniqueness completes the proof.
+\end{proof}
+
+Fixing first $x'\in S$ and then any $x$ in the parent, apply Lemma~\ref{caps} successively to $w(\cdot,x')$ and $w(x,\cdot)$. Thus $W_\omega=W_\lambda$ on the whole parent.
+
+To identify the full state let $F\mapsto kF$ denote the vacuum one-particle map, with inner product linear in its second argument. For real tests, $\av{kF,kG}=W_\lambda(F,G)$ and $\sigma(F,G)=2\operatorname{Im}\av{kF,kG}$ is the commutator form. Real tests have dense image in the complex one-particle space. We recall the reason for this fact here, since a mixed reference state would not suffice.
+
+In global spherical harmonics the Euclidean vacuum has one complex mode per real harmonic \cite[Sec.~2]{EL}. To see the rank directly, on the round four-sphere, with polar angle $\theta$, each harmonic reduces the positive operator $-\Delta+m^2$ to
+\[
+ -H^2(\sin\theta)^{-3}\partial_\theta
+       ((\sin\theta)^3\partial_\theta)
+ +\frac{H^2\ell(\ell+2)}{\sin^2\theta}+m^2 .
+\]
+For ordered angles its inverse kernel is a constant times the north-regular solution at the smaller angle and the south-regular solution at the larger. This follows from the derivative jump and the nonzero weighted Wronskian, since strict positivity excludes an everywhere regular zero mode. The solutions are real reflections of one another. The Euclidean kernel in \eqref{euclidean} is this inverse before continuation, by its fundamental pole and regularity at the antipode. Continuing the two arguments from opposite sides of the equator to $\theta=\pi/2+iHt$ gives a product of conjugate modes in each harmonic. One can project first, since the angular integral is over a compact sphere away from the singularity for the separated Euclidean arguments. Analytic continuation then gives the projected boundary values. The canonical commutator fixes a nonzero mode Wronskian. For each finite list of harmonics, real test sources can prescribe both real Cauchy data independently. Apply the wave operator to the desired solution multiplied by a smooth time cutoff that goes from zero to one. Its causal propagator recovers the solution up to sign. Hence the complex coefficients on any finite list can be prescribed arbitrarily with all other coefficients zero, proving density.
+
+For real $F$, choose real $G_j$ with $kG_j\to i kF$. In the representation of $\omega$ with cyclic vector $\Omega$, equality of the two-point functions implies
+$\varphi(G_j)\Omega\to i\varphi(F)\Omega$. Put $W(tF)=\exp(it\varphi(F))$ and $c(t)=\omega(W(tF))$. The Weyl relations give
+\[
+ \omega([\varphi(G_j),W(tF)])=-t\sigma(G_j,F)c(t)
+ \longrightarrow 2t\|kF\|^2c(t).
+\]
+Moving the first unbounded field onto the vector in the first term shows that the same limit is $-2c'(t)$. These manipulations require only finite second moments. Weyl translation shifts a smeared field by a scalar and preserves its domain. Since $c(0)=1$,
+\[
+ \omega(W(tF))=\exp(-t^2\|kF\|^2/2).
+\]
+This fixes the state on the Weyl algebra without assuming any factorization of higher moments. In the entering patch the two-point function is \eqref{euclidean} restricted to $X_0+X_4>0$. Equation \eqref{boundary} gives its differentiated null data.
+
+\section{Existence and the curvature scale}
+
+The two quadratic curvature variations vanish on a four-dimensional constant-curvature metric. The remaining equation is $3x=\Lambda+\kappa\rho(x)$. In the conventions of Gottschalk, Rothe and Siemssen \cite[eq.~(17)]{GRS}, with minimal coupling and the finite constant and Einstein terms absorbed into $\Lambda,\kappa$, one may use
+\begin{align*}
+ \pi^2\rho(x)
+ &=-\frac{29}{960}x^2+
+ \left(\frac{m^4}{64}-\frac{m^2x}{32}\right)
+ \bigl[2\log(\mu\sqrt x)+\psi(h_-)+\psi(h_+)\bigr],
+\end{align*}
+where $\mu$ is a fixed length, $\psi$ is the digamma function and $H=\sqrt x$ in $h_\pm$. For $m>0$ the arguments have positive real parts. Their symmetric combination is analytic through coincident weights by its even Taylor expansion in the square root. Thus $\rho$ is continuously differentiable on $D$ and \eqref{branch} holds for sufficiently small positive $\kappa$ with all other parameters fixed.
+
+Under \eqref{branch} the function $3x-\Lambda-\kappa\rho(x)$ has opposite signs at the endpoints of $D$ and strictly positive derivative there and throughout $D$. Its unique root gives an actual complete global de Sitter solution with the Euclidean vacuum. It has $X=x$, satisfies \eqref{average} with equality, and its planar patch obeys the stipulated causal conditions. Conversely the preceding sections require this geometry and this state for every solution in the class. This proves Theorem~\ref{main} at fixed coupling.
+
+\subsection*{An example with an isolated curvature}
+
+Choose units and parameters so that $\Lambda=3$, $m^2=2$, $\kappa=1/100$ and $\mu=1$. Thus $D=[1/2,3/2]$. Write $y=2/x$ and $B(x)=\log x+\psi(h_-)+\psi(h_+)$. The logarithmic derivative of the Euler product for $\Gamma$ gives
+\[
+ B(x)=\log x-2\gamma_{\rm E}
+ +\sum_{n=0}^\infty\frac{n+2y-3}{(n+1)(n^2+3n+y)} .
+\]
+Indeed $h_-+h_+=3$ and $h_-h_+=y$. As $4/3\le y\le4$, we have $n^2+3n+y\ge(n+1)^2$ and $|n+2y-3|\le5(n+1)$. The summands are bounded in absolute value by $5/(n+1)^2$. Their $y$ derivatives are $(2n+3)/(n^2+3n+y)^2$, bounded by $3/(n+1)^3$. The two series converge uniformly, and comparison with integrals gives
+\[
+ |B|\le 1+2+10=13,\qquad
+ |B'|\le 2+8\cdot 3\cdot(3/2)=38 .
+\]
+Now $\pi^2\rho=-29x^2/960+(1-x)B/16$. Hence
+\[
+ \pi^2|\rho|\le\frac{29}{960}\left(\frac32\right)^2+\frac{13}{32}<\frac{\pi^2}{16},
+ \qquad
+ \pi^2|\rho'|\le\frac{87}{960}+\frac{13}{16}+\frac{38}{32}<\frac{\pi^2}{4}.
+\]
+This verifies \eqref{branch}. The function $F(x)=3x-3-\rho(x)/100$ satisfies $F(1)=29/(96000\pi^2)$ and $2.9975<F'<3.0025$ throughout $D$. The mean value theorem and $3.1415<\pi<3.1416$ give the following bounds on its unique root in $D$.
+\[
+ \boxed{0.999989788<H^2<0.999989807}.
+\]
+The endpoints are rational bounds. The example illustrates the scale selection for one choice of renormalized parameters.
+
+\paragraph{Scope.}
+The conclusion depends on round spatial geometry, the causal type of the region, completeness, the averaged curvature condition and the field theory specified in Section~1. In a general parent the screen radius need not determine a scale factor. The identification of the matter state here also uses both static regions of the resulting global de Sitter solution. A boundary identity for the null Ricci tensor on an arbitrary spacetime would not alone justify this identification.
+
+\paragraph{Formal verification.}
+The Lean formalisation covers nine scalar identities and estimates. The geometric and quantum field arguments are written proofs.
+
+\medskip
+\noindent\textbf{Use of AI.} The author selected the problem, critically questioned the arguments and directed the proof strategy. Anthropic Claude assisted with the source manuscript. OpenAI ChatGPT (including Astra) developed and checked the mathematics, carried out the computations, wrote the Lean formalisation and drafted this paper.
+
+\begin{thebibliography}{9}
+\bibitem{BGV} A. Borde, A. H. Guth and A. Vilenkin, Inflationary spacetimes are not past-complete, \emph{Phys. Rev. Lett.} \textbf{90}, 151301 (2003), \href{https://arxiv.org/abs/gr-qc/0110012}{gr-qc/0110012}.
+\bibitem{GO} N. Graham and K. D. Olum, Achronal averaged null energy condition, \emph{Phys. Rev. D} \textbf{76}, 064001 (2007), \href{https://arxiv.org/abs/0705.3193}{arXiv:0705.3193}.
+\bibitem{Rosso} F. Rosso, Achronal averaged null energy condition for extremal horizons and (A)dS, \emph{JHEP} \textbf{07}, 023 (2020), \href{https://arxiv.org/abs/2005.06476}{arXiv:2005.06476}.
+\bibitem{Sanders} K. Sanders, Equivalence of the (generalised) Hadamard and microlocal spectrum condition for (generalised) free fields in curved spacetime, \href{https://arxiv.org/abs/0903.1021}{arXiv:0903.1021}.
+\bibitem{EL} M. B. Einhorn and F. Larsen, Interacting quantum field theory in de Sitter vacua, \href{https://arxiv.org/abs/hep-th/0209159}{hep-th/0209159}.
+\bibitem{GRS} H. Gottschalk, N. Rothe and D. Siemssen, Cosmological de Sitter solutions of the semiclassical Einstein equation, \href{https://arxiv.org/abs/2206.07774}{arXiv:2206.07774}.
+\end{thebibliography}
+\end{document}
